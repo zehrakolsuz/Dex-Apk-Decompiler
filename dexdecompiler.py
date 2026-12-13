@@ -137,7 +137,7 @@ def parse_classes(data: bytes, header: Dict[str, int], strings: List[str], types
 
 ### Decompile İşlemi ###
 def function(args, types):
-    return f'v{args[0]} = ({types[args[1]}}) v{args[0]};'
+    return f'v{args[0]} = ({types[args[1]]}) v{args[0]};'
 
 
 OPCODE_MAP = {

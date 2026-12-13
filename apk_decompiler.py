@@ -321,7 +321,7 @@ def run_apktool(apk_file: str, output_dir: str) -> str:
     apktool_output = os.path.join(output_dir, "apktool_out")
     try:
         result = subprocess.run(
-            ["apktool", "d", apk_file, "-f", "-o", apktool_output],
+            ["apktool", "d", apk_file, "-s", "-f", "-o", apktool_output],  # -s keeps classes*.dex files (no smali)
             check=True,
             capture_output=True,
             text=True
@@ -383,7 +383,7 @@ def main():
             # Çıktı dosyası (her DEX için ayrı dosya)
             dex_name = os.path.basename(dex_file)
             output_file = os.path.join(args.output, f"decompiled_{dex_name}.txt")
-            with open(output_file, "w") as out_file:
+            with open(output_file, "w", encoding="utf-8") as out_file:
                 for cls_name, code in decompiled.items():
                     out_file.write(f"Class: {cls_name}\n")
                     out_file.write("{\n")
